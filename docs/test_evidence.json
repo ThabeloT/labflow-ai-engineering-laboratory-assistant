@@ -1,0 +1,674 @@
+[
+ {
+  "id": "test_sha",
+  "expected": "SHA-256 helper equals hashlib result",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_validation_rules",
+  "expected": "Validation finds UNKNOWN_EQUIPMENT and MISSING_DUE_DATE in sample data",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_overdue",
+  "expected": "Exactly one task overdue as of 2026-12-06",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c1_wrong_equipment",
+  "expected": "QA1: incorrect equipment ID classed Unsupported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c2_diagnosis",
+  "expected": "QA2: unsupported confirmed diagnosis classed Unsupported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c3_task_completed",
+  "expected": "QA3: open task described as Completed classed Contradicted",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c4_status_substitution",
+  "expected": "QA4: equipment status given as request status needs human review",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c5_request_completed",
+  "expected": "QA5: open request described as Completed classed Contradicted",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c6_diagnostic_received",
+  "expected": "QA6: missing diagnostics presented as received classed Unsupported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c7_repair",
+  "expected": "QA7: unsupported repair claim classed Unsupported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_c8_conflict",
+  "expected": "QA8: conflicting task statuses detected as duplicate-ID finding",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_supported",
+  "expected": "Correct statement classed Supported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_workflow",
+  "expected": "Approval needs reviewer ID, is blocked by flawed claims, export only after approval, audit rows written",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_workbook_parses_to_four_tables_with_mapped_fields",
+  "expected": "Four operational sheets map to internal field names; row counts 5/6/6/6; no unmapped columns",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_real_ids_are_accepted_and_clean",
+  "expected": "Fitted ID patterns accept every real identifier; no blocking errors and no warnings on the original data",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[equipment-UTM-1]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[equipment-utm-001]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[requests-LF-26-001]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[tasks-TASK-1]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[logs-LOG-1]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[requests-XX-1]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_ids_still_blocked[equipment-E-1]",
+  "expected": "IDs that fit neither the fitted nor the legacy pattern are blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_workbook_layout_problems_are_reported",
+  "expected": "Missing sheet or header is a clear error naming it",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_status_capitalisation_normalised_but_source_preserved",
+  "expected": "'In progress' is read as 'In Progress' everywhere; the stored rows keep the value as supplied",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_validation_on_original_is_clean_and_on_defects_finds_exactly_three",
+  "expected": "Original workbook: 0 findings. Defect copy: UNKNOWN_EQUIPMENT LF-2026-004, STATUS_CONFLICT TASK-001, MISSING_DUE_DATE TASK-002 and nothing else",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_fixed_reporting_date_for_overdue",
+  "expected": "Overdue uses the fixed 2026-12-06 date by default: 0 on the real data; explicit dates give 1 (12-08) and 5 (12-12)",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_verifier_known_ids_come_from_dataset",
+  "expected": "QA scenarios with the real identifiers are classified correctly",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_for_every_request_verify_cleanly",
+  "expected": "All five report types, every request and all-records scope: demonstration label, no contradicted/unsupported lines",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_troubleshooting_report_for_real_request",
+  "expected": "LF-2026-001 troubleshooting draft states the unknowns and cites real IDs",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_workbook_import_is_one_version_with_original_preserved",
+  "expected": "One IMPORT event, one new version, original bytes preserved with matching hash; defective workbook still imports (warnings only)",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_workbook_with_duplicate_identifier_is_blocked",
+  "expected": "A duplicate Request ID blocks the workbook; nothing is stored or activated",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_full_workflow_on_real_workbook_with_restart",
+  "expected": "Import -> validate -> generate -> verify -> approve -> export (PDF/DOCX/XLSX) -> restart: everything persists and exports use the stored snapshot",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_flawed_report_on_real_data_cannot_be_approved",
+  "expected": "A draft with a wrong equipment ID, a false completion and a confirmed diagnosis is flagged and approval is blocked",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_workbook_import_and_dashboard",
+  "expected": "UI: workbook import via the page; dashboard shows 5/6/3/2/1, 5 outstanding, 0 overdue and the fixed reporting date",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_workbook_layout_error_is_blocked",
+  "expected": "UI: a workbook with the wrong layout shows an error, creates no version and offers no Import button",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_recorded_limitations_are_extracted_from_the_source",
+  "expected": "Information gaps in initial observations and task blockers are found; completed/no-gap items are not",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_qa004_report_omitting_limitation_and_request_is_flagged",
+  "expected": "QA-004: a HYD-004 report that omits the missing reference gauge ID / calibration status, or cites no request ID, is flagged for human review",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_qa004_report_stating_limitations_passes",
+  "expected": "QA-004: the same report with the recorded limitations stated and the request cited produces no coverage findings",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_paraphrase_is_flagged_but_does_not_block_approval",
+  "expected": "A reworded limitation falls to human review (fail-safe) and approval is still possible, because nothing is unsupported or contradicted",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_state_recorded_limitations[Maintenance activity summary]",
+  "expected": "The application's own demo reports include recorded limitations: no coverage findings and no flagged statements for every scope",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_state_recorded_limitations[Troubleshooting report]",
+  "expected": "The application's own demo reports include recorded limitations: no coverage findings and no flagged statements for every scope",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_state_recorded_limitations[Outstanding maintenance report]",
+  "expected": "The application's own demo reports include recorded limitations: no coverage findings and no flagged statements for every scope",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_state_recorded_limitations[Management summary]",
+  "expected": "The application's own demo reports include recorded limitations: no coverage findings and no flagged statements for every scope",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_state_recorded_limitations[Technical email draft]",
+  "expected": "The application's own demo reports include recorded limitations: no coverage findings and no flagged statements for every scope",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_live_ai_is_never_available_in_public_demo",
+  "expected": "Even with an API key present, public-demo mode keeps live AI off and generation is refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_public_demo_ui_discloses_limits_and_disables_uploads",
+  "expected": "Public mode: disclosure banner, no upload widgets, live-AI checkbox disabled even with a key; sample loader still works",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_sample_loaders_work_in_normal_mode_and_preserve_original",
+  "expected": "Both bundled files load with one click; original bytes preserved; uploaders still present in normal mode",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_licence_and_repository_hygiene",
+  "expected": "MIT licence present; .env.example holds placeholders only; secrets/db/uploads ignored",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_csv_import",
+  "expected": "CSV parses to string frame",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_excel_import_and_sheets",
+  "expected": "Excel parses and lists sheets",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_bad_type",
+  "expected": "Unsupported extension rejected",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_oversize",
+  "expected": "Files over 5 MB rejected",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_malformed_excel",
+  "expected": "Corrupt xlsx handled safely",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_import_metadata_versioning",
+  "expected": "Import records hash, run id and incrementing dataset version",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_pydantic_bad_id",
+  "expected": "Invalid identifier format reported with row number",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_reconcile_detects_and_blocks",
+  "expected": "Discrepancies detected; unresolved ones block merge",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_reconcile_missing_row",
+  "expected": "Row present in one source only is flagged",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_verify[Maintenance activity summary]",
+  "expected": "Every demo report type is labelled demonstration and has no contradicted claims",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_verify[Troubleshooting report]",
+  "expected": "Every demo report type is labelled demonstration and has no contradicted claims",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_verify[Outstanding maintenance report]",
+  "expected": "Every demo report type is labelled demonstration and has no contradicted claims",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_verify[Management summary]",
+  "expected": "Every demo report type is labelled demonstration and has no contradicted claims",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_demo_reports_verify[Technical email draft]",
+  "expected": "Every demo report type is labelled demonstration and has no contradicted claims",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_live_unavailable",
+  "expected": "Live generation refused without API key",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_live_output_hallucination_flagged",
+  "expected": "Fake LLM claiming completion/repair is flagged by deterministic verifier",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_troubleshooting_states_unknowns",
+  "expected": "Troubleshooting demo states root cause not established",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_export_draft_labelled",
+  "expected": "Draft export carries DRAFT label",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_export_formats[pdf-%PDF]",
+  "expected": "Approved report exports to each format",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_export_formats[docx-PK]",
+  "expected": "Approved report exports to each format",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_export_formats[xlsx-PK]",
+  "expected": "Approved report exports to each format",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_export_contents_approved",
+  "expected": "Approved export includes reference, review outcome, verification",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_cannot_approve_flawed",
+  "expected": "Approval blocked for contradicted report",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_reject_and_return",
+  "expected": "Reject and return statuses recorded",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_audit_events_full_workflow",
+  "expected": "Audit trail covers generation, submit, review and export",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_audit_no_secrets",
+  "expected": "API key never appears in audit log",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_config_env_example",
+  "expected": "Example env contains only placeholder",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_gitignore_excludes_secrets",
+  "expected": "Secrets and DB excluded from Git",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_e2e_workflow",
+  "expected": "Import->Validate->Generate->Verify->Review->Approve->Export",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_streamlit_all_pages_render",
+  "expected": "Every page renders in the real Streamlit runtime with no exception",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[no-key-col]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[bad-id]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[duplicate-id]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[empty]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[bad-task-id]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[bad-equipment-id]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_import_is_blocked_everywhere[no-log-id]",
+  "expected": "Structural/identifier errors are blocking and the invalid file never becomes the active dataset, is not stored, and writes no IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_warnings_do_not_block_valid_import",
+  "expected": "Blank values and unknown statuses are warnings, not blocking; import succeeds and records the warning count",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_valid_import_still_works",
+  "expected": "A clean file imports with no errors or warnings",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_invalid_reconciliation_result_cannot_be_applied",
+  "expected": "Reconciliation output is gated like an import: nothing stored or activated",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_blocks_invalid_and_allows_valid",
+  "expected": "UI: errors disable Import and show a blocking message; nothing is created; a valid file then imports",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_warning_only_file_is_allowed_with_warning",
+  "expected": "UI: warnings are shown separately and do not disable Import",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_generation_time_version_retained_when_dataset_changes_before_save",
+  "expected": "Dataset changes between generation and saving: report stays tied to the generation-time version and its verification evidence, through review",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_unknown_generation_version_refused",
+  "expected": "Saving against a non-existent dataset version is refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_save_after_dataset_change_keeps_generation_version",
+  "expected": "UI: generate at DSV-1, another session imports DSV-2, saving still records DSV-1 and warns",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_migrations_recorded_and_idempotent",
+  "expected": "Migrations 1 and 2 recorded once; re-running changes nothing",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_legacy_db_upgrades_without_data_loss",
+  "expected": "A pre-migration database keeps its report rows and gains the new tables",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_persistence_after_restart",
+  "expected": "Imported data, reports and review decisions survive closing and reopening the database",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_dataset_version_retrieval",
+  "expected": "Earlier dataset versions remain retrievable and chained to their parent",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_original_upload_preserved_and_not_overwritable",
+  "expected": "Stored upload equals original bytes, is read-only, cannot be overwritten, and tampering is detected",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_import_metadata_complete",
+  "expected": "Filename, type, size, SHA-256, timestamp, run ID and dataset version recorded",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_snapshot_consistency_and_export_uses_snapshot",
+  "expected": "Approved report keeps its dataset version and verification evidence after newer data is imported",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_blocked_approval_leaves_no_review_snapshot",
+  "expected": "A blocked approval records no review snapshot and keeps Pending Review",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_reconciliation_result_loaded_into_dataset",
+  "expected": "Applied reconciliation becomes the active dataset; source files preserved",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_explicit_decisions_required[ch0]",
+  "expected": "Missing, placeholder or invalid decisions are refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_explicit_decisions_required[ch1]",
+  "expected": "Missing, placeholder or invalid decisions are refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_explicit_decisions_required[ch2]",
+  "expected": "Missing, placeholder or invalid decisions are refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_explicit_decisions_required[ch3]",
+  "expected": "Missing, placeholder or invalid decisions are refused",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_multi_worksheet_reconciliation",
+  "expected": "All worksheets listed; each table reconciled against its explicitly chosen sheet; unmapped tables skipped",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_rejection_recorded_without_storing_file",
+  "expected": "Rejected file is logged once with metadata and not stored",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_gitignore_excludes_uploads_and_db",
+  "expected": "uploads/ and *.db are git-ignored",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_visits_and_filters_create_no_audit_events",
+  "expected": "Visiting all pages and changing filters adds no audit events; the explicit button adds exactly one",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_upload_import_preserves_file_and_audits_once",
+  "expected": "UI import stores original file, creates a version, writes exactly one IMPORT event",
+  "actual": "as expected",
+  "result": "PASS"
+ },
+ {
+  "id": "test_ui_reconciliation_needs_explicit_choice_then_loads",
+  "expected": "Apply stays disabled until every discrepancy has a decision, then the result is loaded",
+  "actual": "as expected",
+  "result": "PASS"
+ }
+]

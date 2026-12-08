@@ -1,0 +1,4 @@
+equipment_id,status,description
+EQ-001,Open,Drift in load cell reading
+EQ-002,In Progress,Heater fault
+EQ-009,Completed,Display error

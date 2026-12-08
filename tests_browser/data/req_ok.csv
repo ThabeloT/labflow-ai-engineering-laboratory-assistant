@@ -1,0 +1,5 @@
+request_id,equipment_id,status,description
+MR-001,EQ-001,Open,Drift in load cell reading
+MR-002,EQ-002,In Progress,Heater fault
+MR-003,EQ-009,Completed,Display error
+MR-004,EQ-003,Open,Balance drift

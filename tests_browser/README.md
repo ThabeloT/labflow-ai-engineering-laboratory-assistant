@@ -1,0 +1,1 @@
+Real-browser harness (Playwright via npm `playwright-core` + `@sparticuz/chromium`). Run: `cd tests_browser && npm i playwright-core @sparticuz/chromium`, create `big.csv` (>5 MB) in `data/`, then `node bt.mjs 1a|1b|1c|2` with `LABFLOW_DB` paths set as in the script. Paths in the script are the build sandbox's (/tmp/bt); adjust before reuse.

@@ -1,0 +1,4 @@
+request_id,equipment_id,status,description
+MR-001,EQ-001,Open,
+MR-002,EQ-002,In Progress,x
+MR-003,EQ-009,Completed,y
